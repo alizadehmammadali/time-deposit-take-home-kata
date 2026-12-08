@@ -5,8 +5,19 @@ spring:
     locations:
       - classpath:db/migration
 
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    # Show the hand-written contract the API is generated from.
+    url: /openapi/time-deposits.yaml
+
 management:
   endpoints:
     web:
       exposure:
         include: health
+
+time-deposits:
+  # Time zone that decides "today" when the balance update is called without a date.
+  zone-id: UTC
