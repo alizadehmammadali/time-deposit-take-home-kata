@@ -1,3 +1,5 @@
+> **Solution:** see [SOLUTION.md](SOLUTION.md) for how to run it and call the endpoints through Swagger, plus [ASSUMPTIONS.md](ASSUMPTIONS.md) and [AI_USAGE.md](AI_USAGE.md).
+
 # Time Deposit Refactoring Kata - Take-Home Assignment
 
 ## Background
