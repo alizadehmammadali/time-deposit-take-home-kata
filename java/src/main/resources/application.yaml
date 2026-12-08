@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: time-deposit-kata
+  flyway:
+    locations:
+      - classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
