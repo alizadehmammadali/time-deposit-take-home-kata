@@ -84,7 +84,8 @@ domain/interest         InterestPlan strategy, one class per plan, InterestPlans
   on the same 2,000,000 random inputs and gave bit-identical results (a one-off check, not part
   of the test suite).
 - **Errors** follow RFC 9457 problem details (`application/problem+json`), documented in the contract.
-- **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on Java 17 and Java 25 on every push.
+- **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on
+  Java 17 and Java 25 on every push.
 - **Plain JDBC** with `NamedParameterJdbcTemplate`: two simple tables and quoted camelCase names
   do not need JPA.
 

@@ -3,7 +3,7 @@
 - **Calling the update endpoint twice adds interest twice.** The calculator never reads
   `lastInterestAppliedDate`, and the brief says to keep its behaviour, so there is no "already
   applied this month" guard. Each call is treated as one monthly interest run, triggered by the
-  caller (for example a monthly scheduler).
+  caller (see the last point, on scheduling).
 - **"Today" is the current date in UTC.** The time zone is configurable with
   `time-deposits.zone-id`, because the brief does not say which zone the bank works in.
 - **`lastInterestAppliedDate` records the as-of date of the last run that earned interest.** The
