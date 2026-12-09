@@ -42,3 +42,8 @@
 - **Spring Boot 4.2 on a Java 17 baseline.** The starter asks for JDK 17 or higher, so the code
   targets 17 and the build fails early with a clear message on an older JDK. GitHub Actions
   builds and tests it on Java 17 (the minimum) and Java 25 (the current LTS).
+- **The monthly run is triggered through the endpoint, not a scheduler**, because the brief asks
+  for an endpoint. In production a monthly scheduled job (with a lock such as ShedLock so only
+  one instance runs it) would call the same use case, `updateBalances(asOfDate)`, as another
+  inbound adapter, together with an "already applied this month" guard. The endpoint would stay
+  for manual runs and backfills.
