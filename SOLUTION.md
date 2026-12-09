@@ -1,5 +1,7 @@
 # Solution
 
+[![CI](https://github.com/alizadehmammadali/time-deposit-take-home-kata/actions/workflows/ci.yml/badge.svg)](https://github.com/alizadehmammadali/time-deposit-take-home-kata/actions/workflows/ci.yml)
+
 Java 25, Spring Boot 4.2, PostgreSQL, Flyway, OpenAPI (contract-first), Testcontainers.
 Everything lives in [`java/`](java).
 
@@ -53,6 +55,7 @@ Docker must be running for the integration tests.
 | `TimeDepositServiceTest` | The use cases load, calculate, save and attach withdrawals. |
 | `TimeDepositApiIntegrationTest` | Both endpoints end to end against PostgreSQL: persistence, the default date, repeated runs. |
 | `ApiSurfaceTest` | The application exposes exactly two endpoints. |
+| `HexagonalArchitectureTest` | ArchUnit: dependencies point inwards (adapters → application → domain) and the domain has no framework dependencies. |
 
 ## Design
 
@@ -80,6 +83,8 @@ domain/interest         InterestPlan strategy, one class per plan, InterestPlans
   those tests unchanged. As an extra check, the refactored and the original calculator were run
   on the same 2,000,000 random inputs and gave bit-identical results (a one-off check, not part
   of the test suite).
+- **Errors** follow RFC 9457 problem details (`application/problem+json`), documented in the contract.
+- **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on every push.
 - **Plain JDBC** with `NamedParameterJdbcTemplate`: two simple tables and quoted camelCase names
   do not need JPA.
 

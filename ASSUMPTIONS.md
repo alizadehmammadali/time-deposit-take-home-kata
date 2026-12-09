@@ -6,6 +6,9 @@
   caller (for example a monthly scheduler).
 - **"Today" is the current date in UTC.** The time zone is configurable with
   `time-deposits.zone-id`, because the brief does not say which zone the bank works in.
+- **`lastInterestAppliedDate` records the as-of date of the last run that earned interest.** The
+  calculator never reads it, so a run with an earlier as-of date can set an earlier date than
+  before. Guarding against past or duplicate runs would be a new business rule.
 - **The as-of date can be any valid date**, including one in the past or the future. A date
   before a deposit's opening date gives a negative age, so that deposit earns nothing (the
   original behaviour).
