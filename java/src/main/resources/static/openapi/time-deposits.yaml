@@ -57,6 +57,10 @@ paths:
                   $ref: '#/components/schemas/TimeDeposit'
         '400':
           description: The asOfDate parameter is not a valid ISO-8601 date
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
 components:
   schemas:
     TimeDeposit:
@@ -112,3 +116,25 @@ components:
           type: string
           format: date
           example: '2024-06-01'
+    ProblemDetail:
+      type: object
+      description: Error response as defined by RFC 9457
+      properties:
+        type:
+          type: string
+          format: uri
+          example: about:blank
+        title:
+          type: string
+          example: Bad Request
+        status:
+          type: integer
+          format: int32
+          example: 400
+        detail:
+          type: string
+          example: Failed to convert 'asOfDate' with value '16-02-2024'
+        instance:
+          type: string
+          format: uri
+          example: /time-deposits/balance-updates
