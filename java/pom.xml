@@ -18,7 +18,7 @@
     <description>REST API and persistence around the time deposit calculator</description>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>17</java.version>
         <springdoc.version>3.1.1</springdoc.version>
         <openapi-generator.version>7.24.0</openapi-generator.version>
         <archunit.version>1.5.1</archunit.version>
@@ -90,6 +90,26 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-java</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[${java.version},)</version>
+                                    <message>This project needs JDK ${java.version} or newer.</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

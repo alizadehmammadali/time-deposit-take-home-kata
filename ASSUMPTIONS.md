@@ -39,7 +39,6 @@
 - **Single currency**, as stated in the brief; amounts carry no currency code.
 - **PostgreSQL** is the database. The brief does not name one; the same engine runs locally
   (Docker Compose) and in the tests (Testcontainers).
-- **Java 25 and Spring Boot 4.2** instead of the JDK 17 named in the starter: both are the current
-  long-term-support Java and the current Boot release. The original calculator compiles
-  unchanged, and the GitHub Actions build shows the project building and passing its tests on a
-  clean machine. Running it locally needs JDK 25.
+- **Spring Boot 4.2 on a Java 17 baseline.** The starter asks for JDK 17 or higher, so the code
+  targets 17 and the build fails early with a clear message on an older JDK. GitHub Actions
+  builds and tests it on Java 17 (the minimum) and Java 25 (the current LTS).

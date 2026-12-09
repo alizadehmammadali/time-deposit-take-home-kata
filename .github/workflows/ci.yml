@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['17', '25']
     defaults:
       run:
         working-directory: java
@@ -16,7 +19,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: ${{ matrix.java }}
           cache: maven
       - name: Build and test (unit, integration with Testcontainers, architecture)
         run: mvn -B verify

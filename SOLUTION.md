@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/alizadehmammadali/time-deposit-take-home-kata/actions/workflows/ci.yml/badge.svg)](https://github.com/alizadehmammadali/time-deposit-take-home-kata/actions/workflows/ci.yml)
 
-Java 25, Spring Boot 4.2, PostgreSQL, Flyway, OpenAPI (contract-first), Testcontainers.
+Java 17+, Spring Boot 4.2, PostgreSQL, Flyway, OpenAPI (contract-first), Testcontainers.
 Everything lives in [`java/`](java).
 
 ## Run it
 
-Requirements: JDK 25, Maven 3.9+, Docker running.
+Requirements: JDK 17 or newer, Maven 3.9+, Docker running.
 
 ```bash
 cd java
@@ -84,7 +84,7 @@ domain/interest         InterestPlan strategy, one class per plan, InterestPlans
   on the same 2,000,000 random inputs and gave bit-identical results (a one-off check, not part
   of the test suite).
 - **Errors** follow RFC 9457 problem details (`application/problem+json`), documented in the contract.
-- **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on every push.
+- **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on Java 17 and Java 25 on every push.
 - **Plain JDBC** with `NamedParameterJdbcTemplate`: two simple tables and quoted camelCase names
   do not need JPA.
 
