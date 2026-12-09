@@ -1,11 +1,11 @@
 # Solution
 
-Java 17, Spring Boot 3.5, PostgreSQL, Flyway, OpenAPI (contract-first), Testcontainers.
+Java 25, Spring Boot 4.2, PostgreSQL, Flyway, OpenAPI (contract-first), Testcontainers.
 Everything lives in [`java/`](java).
 
 ## Run it
 
-Requirements: JDK 17+, Maven 3.9+, Docker running.
+Requirements: JDK 25, Maven 3.9+, Docker running.
 
 ```bash
 cd java
