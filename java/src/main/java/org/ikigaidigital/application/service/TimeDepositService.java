@@ -8,6 +8,8 @@ import org.ikigaidigital.application.port.out.WithdrawalRepository;
 import org.ikigaidigital.domain.TimeDeposit;
 import org.ikigaidigital.domain.TimeDepositCalculator;
 import org.ikigaidigital.domain.Withdrawal;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +20,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class TimeDepositService implements RetrieveTimeDepositsUseCase, UpdateBalancesUseCase {
+
+    private static final Logger log = LoggerFactory.getLogger(TimeDepositService.class);
 
     private final TimeDepositRepository timeDeposits;
     private final WithdrawalRepository withdrawals;
@@ -42,6 +46,7 @@ public class TimeDepositService implements RetrieveTimeDepositsUseCase, UpdateBa
         List<TimeDeposit> deposits = timeDeposits.findAllForUpdate();
         calculator.updateBalance(deposits, asOfDate);
         timeDeposits.saveAll(deposits);
+        log.info("Monthly interest run as of {}: {} time deposits updated", asOfDate, deposits.size());
         // Read back what was stored, so the response shows the persisted (2-decimal) balances.
         return withWithdrawals(timeDeposits.findAll());
     }
