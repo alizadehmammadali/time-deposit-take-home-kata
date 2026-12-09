@@ -46,7 +46,7 @@ public class TimeDepositService implements RetrieveTimeDepositsUseCase, UpdateBa
         List<TimeDeposit> deposits = timeDeposits.findAllForUpdate();
         calculator.updateBalance(deposits, asOfDate);
         timeDeposits.saveAll(deposits);
-        log.info("Monthly interest run as of {}: {} time deposits updated", asOfDate, deposits.size());
+        log.info("Monthly interest run as of {}: {} time deposits processed", asOfDate, deposits.size());
         // Read back what was stored, so the response shows the persisted (2-decimal) balances.
         return withWithdrawals(timeDeposits.findAll());
     }
