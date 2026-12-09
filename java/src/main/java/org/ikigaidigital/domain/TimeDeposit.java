@@ -3,10 +3,10 @@ package org.ikigaidigital.domain;
 import java.time.LocalDate;
 
 public class TimeDeposit {
-    private int id;
-    private String planType;
+    private final int id;
+    private final String planType;
     private Double balance;
-    private LocalDate openedDate;
+    private final LocalDate openedDate;
     private LocalDate lastInterestAppliedDate;
 
     public TimeDeposit(int id, String planType, Double balance, LocalDate openedDate) {
