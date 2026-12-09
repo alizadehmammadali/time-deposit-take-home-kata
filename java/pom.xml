@@ -111,6 +111,8 @@
                             <modelPackage>org.ikigaidigital.adapter.in.web.model</modelPackage>
                             <modelNameSuffix>Dto</modelNameSuffix>
                             <generateSupportingFiles>false</generateSupportingFiles>
+                            <!-- Error responses use Spring's own ProblemDetail; no DTO is generated for it. -->
+                            <schemaMappings>ProblemDetail=org.springframework.http.ProblemDetail</schemaMappings>
                             <generateApiTests>false</generateApiTests>
                             <generateModelTests>false</generateModelTests>
                             <generateApiDocumentation>false</generateApiDocumentation>

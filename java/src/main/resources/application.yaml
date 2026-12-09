@@ -11,8 +11,6 @@ spring:
       - classpath:db/seed
 
 springdoc:
-  api-docs:
-    enabled: true
   swagger-ui:
     # Show the hand-written contract the API is generated from.
     url: /openapi/time-deposits.yaml

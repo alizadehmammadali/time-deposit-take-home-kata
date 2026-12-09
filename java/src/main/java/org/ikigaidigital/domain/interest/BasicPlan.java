@@ -3,7 +3,7 @@ package org.ikigaidigital.domain.interest;
 /** 1% a year once the deposit is older than 30 days. */
 public final class BasicPlan extends AnnualRatePlan {
 
-    public static final String PLAN_TYPE = "basic";
+    private static final String PLAN_TYPE = "basic";
 
     private static final long MIN_AGE_EXCLUSIVE = 30;
 
