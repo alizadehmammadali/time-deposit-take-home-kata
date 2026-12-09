@@ -16,6 +16,9 @@
   after each run the balance is converted with `BigDecimal.valueOf(...)` and rounded half-up to
   two decimals before saving. The calculator already rounds the interest to two decimals, so
   this only removes floating-point noise (for example `10041.670000000002`).
+- **No pagination.** The brief asks to retrieve all time deposits, so the list is returned whole.
+  With real volumes I would add keyset pagination (`limit` plus an `after` cursor on `id`) and
+  load withdrawals only for the deposits on that page.
 - **The update endpoint returns the deposits after the update**, read back from the database,
   in the same shape as the retrieval endpoint. The brief does not say what it should return.
 - **Withdrawals do not change balances or interest.** The calculator ignores them, and the
