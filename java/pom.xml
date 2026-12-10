@@ -22,9 +22,8 @@
         <springdoc.version>3.1.1</springdoc.version>
         <openapi-generator.version>7.24.0</openapi-generator.version>
         <archunit.version>1.5.1</archunit.version>
-        <!-- Overrides of Boot-managed versions for security fixes; remove once Boot ships them. -->
-        <tomcat.version>11.0.29</tomcat.version> <!-- CVE-2026-116561, CVE-2026-118028 -->
-        <postgresql.version>42.7.15</postgresql.version> <!-- CVE-2026-134841, CVE-2026-134842 -->
+        <tomcat.version>11.0.29</tomcat.version>
+        <postgresql.version>42.7.15</postgresql.version>
     </properties>
 
     <dependencies>
@@ -131,7 +130,6 @@
                             <modelPackage>org.ikigaidigital.adapter.in.web.model</modelPackage>
                             <modelNameSuffix>Dto</modelNameSuffix>
                             <generateSupportingFiles>false</generateSupportingFiles>
-                            <!-- Error responses use Spring's own ProblemDetail; no DTO is generated for it. -->
                             <schemaMappings>ProblemDetail=org.springframework.http.ProblemDetail</schemaMappings>
                             <generateApiTests>false</generateApiTests>
                             <generateModelTests>false</generateModelTests>

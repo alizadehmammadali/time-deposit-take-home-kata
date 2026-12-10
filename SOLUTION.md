@@ -83,6 +83,9 @@ domain/interest         InterestPlan strategy, one class per plan, InterestPlans
   those tests unchanged. As an extra check, the refactored and the original calculator were run
   on the same 2,000,000 random inputs and gave bit-identical results (a one-off check, not part
   of the test suite).
+- **Security fixes:** Tomcat and the PostgreSQL driver are pinned to 11.0.29 and 42.7.15, newer
+  than the versions Spring Boot 4.2.0 manages, to pick up fixes for CVE-2026-116561,
+  CVE-2026-118028 and CVE-2026-134841/134842. The pins can go once Boot ships these versions.
 - **Errors** follow RFC 9457 problem details (`application/problem+json`), documented in the contract.
 - **Continuous integration:** GitHub Actions runs `mvn verify` (including Testcontainers) on
   Java 17 and Java 25 on every push.

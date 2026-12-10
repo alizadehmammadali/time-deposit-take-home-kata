@@ -3,7 +3,6 @@ spring:
     name: time-deposit-kata
   mvc:
     problemdetails:
-      # Error responses use the RFC 9457 problem details format.
       enabled: true
   flyway:
     locations:
@@ -12,7 +11,6 @@ spring:
 
 springdoc:
   swagger-ui:
-    # Show the hand-written contract the API is generated from.
     url: /openapi/time-deposits.yaml
 
 management:
@@ -22,5 +20,4 @@ management:
         include: health
 
 time-deposits:
-  # Time zone that decides "today" when the balance update is called without a date.
   zone-id: UTC
